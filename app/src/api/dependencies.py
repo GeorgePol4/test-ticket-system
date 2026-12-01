@@ -1,0 +1,1 @@
+SessionDependency = Annotated[AsyncSession, Depends(get_session)]
