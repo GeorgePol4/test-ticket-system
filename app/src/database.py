@@ -1,3 +1,4 @@
+from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
 engine = create_async_engine("sqlite+aiosqlite:///ticket-system.db")
@@ -9,7 +10,7 @@ class Base(DeclarativeBase):
 
 async def get_session(): #сессия для работы с бд
     async with new_session() as session:
-        yield session #возвращает сессию пр запросе
+        yield session #возвращает сессию при запросе
 
 async def setup_database():
     async with engine.begin() as conn:

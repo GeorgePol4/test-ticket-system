@@ -1,4 +1,4 @@
-from sqlalchemy.orm import DeclarativeBase, Mapped, declarative_base
+from sqlalchemy.orm import Mapped, mapped_column
 from sqlmodel import false
 from app.src.database import Base
 
