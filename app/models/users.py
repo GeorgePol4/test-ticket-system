@@ -1,4 +1,4 @@
-from sqlalchemy.orm import DeclarativeBase, Mapped, declarative_base
+import sqlalchemy.orm
 from sqlmodel import false
 from app.src.database import Base
 
@@ -6,9 +6,9 @@ from app.src.database import Base
 class User(Base):
     __tablename__ = "users"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
-    username: Mapped[str] = mapped_column(unique=False)
-    email: Mapped[str] = mapped_column(unique=True)
-    department: Mapped[str]
-    position: Mapped[str]
-    admin: Mapped[bool] = mapped_column(default=false)
+    id: sqlalchemy.orm.Mapped[int] = mapped_column(primary_key=True)
+    username: sqlalchemy.orm.Mapped[str] = mapped_column(unique=False)
+    email: sqlalchemy.orm.Mapped[str] = mapped_column(unique=True)
+    department: sqlalchemy.orm.Mapped[str]
+    position: sqlalchemy.orm.Mapped[str]
+    admin: sqlalchemy.orm.Mapped[bool] = mapped_column(default=false)
