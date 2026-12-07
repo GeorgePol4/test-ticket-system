@@ -1,9 +1,9 @@
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlmodel import false
-from app.src.database import Base
-
-
-class Ticket(Base):
+#from app.src.database import Base
+class Base(DeclarativeBase):
+    pass
+class Tickets(Base):
     __tablename__ = "tickets"
 
     id: Mapped[int] = mapped_column(primary_key=True)
