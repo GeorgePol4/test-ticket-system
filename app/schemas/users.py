@@ -9,8 +9,18 @@ class UserSchema(BaseModel):
     position: str
     admin: bool
 
-class UserSchemaAdd(BaseModel):
+class UserSchemaCreate(BaseModel):
     name: str
     email: str
     department: str
     position: str
+
+class UserSchemaUpdate(BaseModel):
+    name: str | None = None
+    email: str | None = None
+    department: str | None = None
+    position: str | None = None 
+
+class UserSchemaDelete(BaseModel):
+    id: int 
+
