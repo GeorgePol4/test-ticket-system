@@ -1,9 +1,7 @@
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column
 from sqlmodel import false, true
-#from app.src.database import Base
+from app.models.base import Base
 
-class Base(DeclarativeBase):
-    pass
 class Users(Base):
     __tablename__ = "users"
 
