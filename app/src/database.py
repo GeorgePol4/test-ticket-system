@@ -1,8 +1,7 @@
 from contextlib import asynccontextmanager
 from sqlalchemy import false, true
+from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
-from app.models.base import Base
-from app.models.tickets import Tickets
 from app.models.users import Users
 
 engine = create_async_engine("sqlite+aiosqlite:///ticket-system.db")
@@ -16,7 +15,7 @@ async def get_session(): #сессия для работы с бд
 
 async def setup_database():
     print("setup_database: start")
-    async with engine.begin() as conn: #using engine.begin() to create a connection and start a transaction
+    async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     # начальные данные
     async with new_session() as session:
